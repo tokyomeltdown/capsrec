@@ -1,37 +1,44 @@
-<!doctype html>
-<!-- Source for docs/og-image.png (1200x630). Render with make-og.sh.
-     Same ground, grid and type as the page (pure black, faint grid, mono label,
-     the headline with its gradient), with the app icon on the right as on the
-     family's cards. Social apps crop the card to the middle; keep the text and
-     the icon well inside. -->
-<html><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og</title>
+<!--
+  Source for docs/og-image.png. Rendered rather than drawn by hand so the card
+  keeps the page's colours when they change.
+
+      bash make-og.sh
+
+  1200x630 is what the social cards crop to. Same ground, grid and type as the
+  page. On the right is the page's own hero, docs/img/panel.png, at its real
+  proportions, on a lighter stage as it is on the page.
+-->
 <style>
-  html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-  body{position:relative;background:#000;color:#f5f5f7;-webkit-font-smoothing:antialiased;
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
-    background-image:linear-gradient(rgba(245,245,247,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(245,245,247,.055) 1px,transparent 1px);
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{position:relative;background:#000;color:#f5f5f7;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(rgba(245,245,247,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(245,245,247,.05) 1px,transparent 1px);
     background-size:48px 48px;background-position:-1px -1px}
-  .copy{position:absolute;left:72px;top:172px;width:640px}
-  .k{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#86868b;margin-bottom:26px}
-  h1{margin:0;font-size:62px;line-height:1.06;font-weight:600;letter-spacing:-.035em}
-  h1 em{font-style:normal;display:block;width:fit-content;
-    background:linear-gradient(100deg,#A8EFC6 0%,#6ADB9B 34%,#45D3B8 66%,#5CC9E0 100%);
-    background-size:116.7% 100%;background-position:50% 0;
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-  .sub{margin:24px 0 0;font-size:24px;line-height:1.45;color:#a1a1a6}
-  .foot{margin-top:30px;font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:.06em;color:#86868b}
+  .left{position:absolute;left:72px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center}
+  .k{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#7c7c82;margin-bottom:26px}
+  h1{font-size:62px;line-height:1.04;font-weight:700;letter-spacing:-.03em}
+  .sub{margin-top:24px;font-size:23px;line-height:1.45;color:#a1a1a6}
+  .foot{margin-top:30px;font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;font-size:14px;letter-spacing:.03em;color:#7c7c82;white-space:nowrap}
   .foot b{color:#f5f5f7;font-weight:600}
-  /* The icon is dark artwork on a black ground. Its plate is a squircle, which no
-     border-radius matches, so the hairline edge is a drop-shadow that follows the
-     artwork's own outline. */
-  .icon{position:absolute;right:96px;top:50%;width:340px;height:340px;margin-top:-170px;
-    filter:drop-shadow(0 0 .6px rgba(245,245,247,.55)) drop-shadow(0 30px 60px rgba(0,0,0,.7))}
-</style></head><body>
-  <div class="copy">
-    <div class="k">caps REC · for macOS</div>
-    <h1>Turn caps lock<em>into your record button.</em></h1>
-    <p class="sub">Your screen, its sound and your microphone, in one video.</p>
-    <p class="foot">macOS 15+ &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; <b>$13</b></p>
-  </div>
-  <img class="icon" src="og-icon.png" alt="">
-</body></html>
+
+  .stage{position:absolute;right:72px;width:400px;top:50%;height:520px;margin-top:-260px;background:#17191c;border-radius:16px;
+    box-shadow:0 0 0 1px rgba(245,245,247,.14);display:flex;justify-content:center;align-items:center;overflow:hidden}
+  .stage img{display:block;width:290px;height:auto}
+</style>
+</head>
+<body>
+<div class="left">
+  <div class="k">App for macOS</div>
+  <h1>caps REC</h1>
+  <p class="sub">Your screen, its sound and your microphone in one video, started and stopped with caps lock.</p>
+  <p class="foot">macOS 15+ &nbsp;·&nbsp; Apple silicon &amp; Intel &nbsp;·&nbsp; <b>$13</b></p>
+</div>
+<div class="stage"><img src="docs/img/panel.png" alt=""></div>
+</body>
+</html>

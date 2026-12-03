@@ -1,7 +1,5 @@
 # caps REC
 
-**Turn caps lock into your record button.**
-
 Press caps lock and your Mac starts recording. Press it again and the file is saved — your screen, the sound your Mac is making, and your voice, together in one video.
 
 → **[Download the free trial](https://github.com/tokyomeltdown/capsrec/releases/latest/download/capsREC.pkg)** — 14 days, every feature, no account needed

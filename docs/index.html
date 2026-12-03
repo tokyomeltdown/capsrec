@@ -3,136 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>caps REC — Turn caps lock into your record button.</title>
-<meta name="description" content="Your screen, its sound and your microphone, in one video. No virtual audio driver. macOS 15+, $13.">
+<title>caps REC — record your screen with caps lock</title>
+<meta name="description" content="caps REC records your screen, its sound and your microphone in one video, started and stopped with caps lock. No virtual audio driver. macOS 15 or later. $13.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://tokyomeltdown.github.io/capsrec/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="caps REC — Turn caps lock into your record button.">
-<meta property="og:description" content="Your screen, its sound and your microphone, in one video. No virtual audio driver. macOS 15+, $13.">
+<meta property="og:title" content="caps REC — record your screen with caps lock">
+<meta property="og:description" content="Your screen, its sound and your microphone in one video, started and stopped with caps lock.">
 <meta property="og:url" content="https://tokyomeltdown.github.io/capsrec/">
 <!-- og-image.png is rendered from ../og-source.html by ../make-og.sh. -->
 <meta property="og:image" content="https://tokyomeltdown.github.io/capsrec/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="caps REC — Turn caps lock into your record button.">
+<meta property="og:image:alt" content="caps REC">
 <meta property="og:site_name" content="tokyomeltdown">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="caps REC — Turn caps lock into your record button.">
-<meta name="twitter:description" content="Your screen, its sound and your microphone, in one video. No virtual audio driver. macOS 15+, $13.">
+<meta name="twitter:title" content="caps REC — record your screen with caps lock">
+<meta name="twitter:description" content="Your screen, its sound and your microphone in one video, started and stopped with caps lock.">
 <meta name="twitter:image" content="https://tokyomeltdown.github.io/capsrec/og-image.png">
 <style>
-/* The same family as the hub, EQ Mirror and LUFSBar Pro: hairline grid, small
-   spaced-out mono labels, plain buttons, one accent. caps REC sits on pure
-   black with a larger scale and more room. Green is the caps lock LED: it lights
-   the demo key and the menu bar icon, and carries over to the headline gradient
-   and the closing lamp. Buttons and other text stay white. */
+/* A product page: the app's own panel first, then what it does beside what it
+   costs. The ground is black because the panel is. */
 :root{
-  --bg:#000; --ink:#f5f5f7; --sub:#a1a1a6; --muted:#7c7c82; --line:rgba(245,245,247,.12); --grid:rgba(245,245,247,.035);
-  --led:#31d158; --keycap:#1c1c1e;
+  --bg:#000; --ink:#f5f5f7; --sub:#a1a1a6; --muted:#7c7c82; --line:rgba(245,245,247,.14); --grid:rgba(245,245,247,.035);
+  --stage:#17191c;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
-  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif;
+body{background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:56px 56px;background-position:50% -1px}
+  background-size:48px 48px;background-position:50% -1px}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
-/* Every string is present twice; one class on <body> picks the language. */
-.en,.ja{display:none}
-body.lang-en .en{display:initial} body.lang-ja .ja{display:initial}
-
-/* Japanese has no spaces to break at; keep these phrases whole so a line never ends on a stray last character. */
-.nb{display:inline-block}
-.k{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------------- top bar ---------------- */
-.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-.top .inner{max-width:1120px;margin:0 auto;padding:13px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.top .inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-size:15px;font-weight:700;letter-spacing:-.01em}
-.right{display:flex;align-items:center;gap:12px}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;padding:5px 11px;cursor:pointer}
-.lang button.on{background:var(--ink);color:var(--bg);font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:600;font-size:14px;padding:10px 20px;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:600;font-size:14px;padding:10px 20px;white-space:nowrap;transition:background .2s}
 .btn.solid{background:var(--ink);color:var(--bg)}
-.btn.solid:hover{background:#fff}
-.btn.ghost{border:1px solid rgba(245,245,247,.28);color:var(--ink)}
+.btn.solid:hover{background:#d2d2d7}
+.btn.ghost{border:1px solid rgba(245,245,247,.3);color:var(--ink)}
 .btn.ghost:hover{background:rgba(245,245,247,.08)}
-.btn.big{font-size:16px;padding:15px 28px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn.big{font-size:16px;padding:14px 26px}
 
-/* ---------------- hero ---------------- */
-.hero{padding:128px 0 0}
-.hero h1{font-size:clamp(32px,5.8vw,68px);line-height:1.06;font-weight:600;letter-spacing:-.035em;margin:22px 0 26px}
-body.lang-ja .hero h1{line-height:1.16;letter-spacing:-.01em}
-.hero p.lede{color:var(--sub);font-size:clamp(18px,2.1vw,22px);line-height:1.5;max-width:32em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
-.fine{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);margin-top:18px}
+/* ---------------- name and panel ---------------- */
+.head{padding:72px 0 32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.head h1{font-size:clamp(40px,6vw,64px);line-height:1;font-weight:700;letter-spacing:-.035em;margin-top:14px}
+.head p{color:var(--sub);font-size:clamp(17px,2vw,19px);margin-top:14px;max-width:32em}
+/* The panel opens below the menu bar, so it sits near the top of the stage.
+   The stage is only a lighter ground so the black panel reads against it. */
+.shot{margin:0}
+.stage{background:var(--stage);border-radius:14px;box-shadow:0 0 0 1px var(--line);display:flex;justify-content:center;padding:28px 20px 48px;overflow:hidden}
+.stage img{display:block;width:100%;max-width:340px;height:auto}
 
-/* ---------------- the demo: the menu bar, the key and the elapsed time ---------------- */
-.demo{margin-top:112px}
-.screen{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
-.menubar{height:30px;display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 14px;background:rgba(245,245,247,.06);font-size:12.5px;color:#d8d8dc}
-.mbi{width:20px;height:20px;display:block}
-/* The menu bar icon, drawn as the app draws it: a ring and a dot in the menu
-   bar's own colour while idle; a grey ring and a lit green dot while recording. */
-.mbi .ring{fill:none;stroke:#d8d8dc;stroke-width:1.6}
-.mbi .off{fill:#d8d8dc}
-.mbi .g1,.mbi .g2,.mbi .on{opacity:0}
-.mbi .g1{fill:rgba(49,209,89,.18)} .mbi .g2{fill:rgba(49,209,89,.45)} .mbi .on{fill:#7dffa8}
-.screen.rec .mbi .ring{stroke:#8c8c8c}
-.screen.rec .mbi .off{opacity:0}
-.screen.rec .mbi .g1,.screen.rec .mbi .g2,.screen.rec .mbi .on{opacity:1}
-.desk{display:flex;align-items:center;gap:clamp(40px,8vw,120px);padding:clamp(56px,9vw,104px) clamp(24px,6vw,72px);flex-wrap:wrap}
-.key{position:relative;flex:none;width:256px;height:106px;border-radius:11px;cursor:pointer;
-  background:var(--keycap);border:1px solid rgba(245,245,247,.10);box-shadow:0 3px 0 #0b0b0c;color:#c7c7cc;font:inherit;text-align:left;
-  transition:transform .08s,box-shadow .08s}
-.key:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0b0c}
-.key .lbl{position:absolute;left:20px;bottom:16px;font-size:15px;letter-spacing:.01em}
-.key .led{position:absolute;left:20px;top:20px;width:9px;height:9px;border-radius:50%;background:#2c2c2e;transition:background .12s,box-shadow .12s}
-.key.on .led{background:var(--led);box-shadow:0 0 10px 2px rgba(49,209,88,.45)}
-.readout{min-width:0}
-.timer{font-family:var(--mono);font-size:clamp(44px,7.6vw,92px);font-weight:300;letter-spacing:-.02em;line-height:1.1;margin-top:10px;color:var(--muted);font-variant-numeric:tabular-nums;transition:color .2s}
-.screen.rec .timer{color:var(--ink)}
-.say{display:flex;justify-content:flex-end;margin-top:14px}
+/* ---------------- description beside the purchase box ---------------- */
+.body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;margin-top:72px;align-items:start}
+.about h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
+.about h2:not(:first-child){margin-top:44px}
+.about p{color:var(--sub);font-size:16px;max-width:36em}
+.about p+p{margin-top:12px}
 
-/* ---------------- three things ---------------- */
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:144px}
-.three>div{padding:34px 28px 38px 0}
-.three>div+div{padding-left:28px;border-left:1px solid var(--line)}
-.three h2{font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin:14px 0 10px}
-.three p{color:var(--sub);font-size:15.5px}
+.box{border:1px solid var(--line);border-radius:20px;background:rgba(245,245,247,.04);padding:24px}
+.box .price{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:10px}
+.box .terms{color:var(--sub);font-size:14px;margin-top:10px}
+.box .terms span{white-space:nowrap}
+.box .btn{width:100%;margin-top:18px}
+.box .btn+.btn{margin-top:10px}
+.box .trial{color:var(--sub);font-size:13.5px;margin-top:18px}
+.box dl{margin-top:22px;border-top:1px solid var(--line)}
+.box dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.box dt{color:var(--muted)}
+.box dd a{border-bottom:1px solid rgba(245,245,247,.3)}
+.box dd a:hover{border-color:var(--ink)}
+.box .eula{font-size:12.5px;color:var(--muted);margin-top:14px}
+.box .eula a{border-bottom:1px solid rgba(245,245,247,.25)}
 
-/* ---------------- price ---------------- */
-.buy{padding:144px 0 0;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
-.buy .price{font-size:clamp(64px,9vw,104px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:16px}
-.buy ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:20px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--sub)}
-.buy .side p{color:var(--sub);font-size:16px;margin-bottom:26px}
-
-/* ---------------- spec ---------------- */
-.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:112px}
-.spec>div{padding:28px 22px 30px 0}
-.spec>div+div{padding-left:22px;border-left:1px solid var(--line)}
-.spec .v{font-size:23px;font-weight:600;letter-spacing:-.01em;margin:12px 0 8px}
-.spec p{color:var(--muted);font-size:14px}
-
-/* For the headline's second line, kept from the earlier page. The hue turns across the line but the
-   lightness stays up: darkening it fills in the counters of Japanese glyphs. */
-h1 em{font-style:normal;display:block;width:fit-content}
-.hero h1 .g-head{background-size:116.7% 100%;background-position:50% 0}
-.g-head{background:linear-gradient(100deg,#A8EFC6 0%,#6ADB9B 34%,#45D3B8 66%,#5CC9E0 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-@supports not ((-webkit-background-clip:text) or (background-clip:text)){
-  .g-head{-webkit-text-fill-color:#6ADB9B;color:#6ADB9B}}
-
-/* The app icon's ring, as a closing mark. */
-.closer{margin:144px 0 0;display:flex;justify-content:center}
+.closer{margin:120px 0 0;display:flex;justify-content:center}
+/* The app icon's ring, as a closing mark: it downloads the trial. */
 .lamp{display:block;transition:box-shadow .25s ease;width:38px;height:38px;margin:0;border-radius:50%;border:4px solid transparent;
   background:linear-gradient(#000,#000) padding-box,linear-gradient(177deg,#A9EEC6,#6DD498 55%,#3FB471) border-box;
   box-shadow:0 0 30px 6px rgba(77,195,126,.30);position:relative}
@@ -140,262 +93,127 @@ h1 em{font-style:normal;display:block;width:fit-content}
 .lamp:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
 .lamp::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#F0FFF5;
   box-shadow:0 0 12px 2px rgba(240,255,245,.35)}
-.more{margin:72px 0 0;color:var(--sub);font-size:16px;text-align:center}
-.more a{border-bottom:1px solid rgba(245,245,247,.35)}
+
+.more{margin:56px 0 0;color:var(--sub);font-size:15px;text-align:center}
+.more a{border-bottom:1px solid rgba(245,245,247,.3)}
 .more a:hover{border-color:var(--ink)}
 
-footer{margin-top:128px;border-top:1px solid var(--line);padding:32px 0 64px;color:var(--muted);font-size:12.5px;background:var(--bg)}
+footer{margin-top:88px;border-top:1px solid var(--line);padding:30px 0 56px;color:var(--muted);font-size:12.5px;background:rgba(0,0,0,.9)}
 footer .links{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px}
 footer a:hover{color:var(--ink)}
 
 @media(max-width:860px){
-  .three,.spec{grid-template-columns:1fr}
-  .three>div,.three>div+div,.spec>div,.spec>div+div{padding:26px 0;border-left:0}
-  .three>div+div,.spec>div+div{border-top:1px solid var(--line)}
-  .buy{grid-template-columns:1fr;gap:16px}
-  .hero{padding-top:80px}
-  .demo{margin-top:80px}
-  .three{margin-top:104px}
-  .buy{padding-top:104px}
+  .body{grid-template-columns:1fr;gap:40px}
+  .head{padding-top:48px}
 }
-@media(max-width:560px){
-  .wrap{padding:0 20px}
-  .top .inner{padding:10px 20px}
-  .key{width:184px;height:78px}
-  .key .lbl{left:14px;bottom:11px;font-size:13px}
-  .key .led{left:14px;top:14px}
-  .desk{gap:36px}
+@media(max-width:620px){
+  .top .inner{padding:10px 16px}
+  .head .cta{width:100%}
+  .head .cta .btn{width:100%}
+  .stage{padding:20px 10px 32px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body class="lang-en">
+<body>
 
 <header class="top"><div class="inner">
   <a class="brand" href="./">caps REC</a>
-  <div class="right">
-    <div class="lang"><button id="btn-en" class="on" aria-pressed="true">EN</button><button id="btn-ja" aria-pressed="false">日本語</button></div>
-    <a class="btn solid" href="https://tokyomeltdown.gumroad.com/l/capsrec" target="_blank" rel="noopener"><span class="en">Buy $13</span><span class="ja">購入 $13</span></a>
-  </div>
+  <a class="btn solid" href="https://tokyomeltdown.gumroad.com/l/capsrec" target="_blank" rel="noopener">Buy $13</a>
 </div></header>
 
 <main class="wrap">
 
-<section class="hero">
-  <div class="k"><span class="en">caps REC · for macOS</span><span class="ja">caps REC · macOS</span></div>
-  <h1><span class="en">Turn caps lock<em class="g-head">into your record button.</em></span><span class="ja">caps lockを、<em class="g-head">録画ボタンに。</em></span></h1>
-  <p class="lede">
-    <span class="en">Your screen, its sound and your microphone, in one video.<br>Press it again to stop.</span>
-    <span class="ja"><span class="nb">画面とサウンド、</span><span class="nb">マイクの声を</span><span class="nb">1本の動画に。</span><br>もう一度押すと止まります。</span>
-  </p>
+<section class="head">
+  <div>
+    <div class="k">App for macOS</div>
+    <h1>caps REC</h1>
+    <p>Your screen, its sound and your microphone in one video, started and stopped with caps lock.</p>
+  </div>
   <div class="cta">
-    <a class="btn solid big" href="https://tokyomeltdown.gumroad.com/l/capsrec" target="_blank" rel="noopener"><span class="en">Buy — $13</span><span class="ja">購入する — $13</span></a>
-    <a class="btn ghost big dl" href="https://github.com/tokyomeltdown/capsrec/releases/latest/download/capsREC.pkg"><span class="en">Try 14 days free</span><span class="ja">14日間ためす</span></a>
-  </div>
-  <p class="fine">macOS 15+ · Apple silicon &amp; Intel · <span class="en">Signed &amp; notarized</span><span class="ja">署名・公証済み</span></p>
-</section>
-
-<!-- A drawing of the app rather than a screenshot. The key behaves as caps lock
-     does with the app running: the LED lights at once, recording starts a second
-     later (the app waits that long before it starts), and turning it off stops
-     and resets. The real caps lock key drives it too. -->
-<section class="demo">
-  <div class="screen" id="screen">
-    <div class="menubar" aria-hidden="true">
-      <svg class="mbi" viewBox="0 0 18 18"><circle class="g1" cx="9" cy="9" r="5.5"/><circle class="g2" cx="9" cy="9" r="3.5"/><circle class="ring" cx="9" cy="9" r="6.5"/><circle class="off" cx="9" cy="9" r="3.5"/><circle class="on" cx="9" cy="9" r="2"/></svg>
-      <span>9:41</span>
-    </div>
-    <div class="desk">
-      <button type="button" class="key" id="key" aria-pressed="false"><span class="led"></span><span class="lbl">caps lock</span></button>
-      <div class="readout">
-        <div class="k" id="stext" aria-live="polite">Idle</div>
-        <div class="timer" id="timer">00:00:00</div>
-      </div>
-    </div>
-  </div>
-  <div class="say"><span class="k"><span class="en">A drawing of the app</span><span class="ja">画面はイメージです</span></span></div>
-</section>
-
-<section class="three">
-  <div>
-    <div class="k">01 · <span class="en">One file</span><span class="ja">1本に</span></div>
-    <h2><span class="en">Screen, system audio, microphone.</span><span class="ja">画面も、Macの音も、マイクも。</span></h2>
-    <p><span class="en">Recorded together into one MP4. System audio comes straight from macOS, with no virtual audio driver to install.</span><span class="ja">まとめて1本のMP4に録ります。システム音はmacOSから直接録るので、仮想オーディオドライバは要りません。</span></p>
-  </div>
-  <div>
-    <div class="k">02 · <span class="en">Stems</span><span class="ja">分離書き出し</span></div>
-    <h2><span class="en">Or keep the audio apart.</span><span class="ja">音を分けて書き出す。</span></h2>
-    <p><span class="en">One switch writes system audio and microphone as separate WAV files next to the video, ready to edit in your DAW.</span><span class="ja">スイッチ1つで、システム音とマイクを別々のWAVとして動画の隣に書き出します。DAWでの編集に。</span></p>
-  </div>
-  <div>
-    <div class="k">03 · <span class="en">The light</span><span class="ja">ランプ</span></div>
-    <h2><span class="en">The key shows it's recording.</span><span class="ja">録画中は、キーが光る。</span></h2>
-    <p><span class="en">The caps lock light stays on while it records, and the menu bar icon turns green. Turn caps lock off and the file is saved.</span><span class="ja">録画中はcaps lockのランプが点いたまま。メニューバーのアイコンも緑になります。caps lockを消すと保存されます。</span></p>
+    <a class="btn ghost big dl" href="https://github.com/tokyomeltdown/capsrec/releases/latest/download/capsREC.pkg">Try 14 days free</a>
   </div>
 </section>
 
-<section class="buy" id="buy">
-  <div>
-    <div class="k"><span class="en">One licence</span><span class="ja">ライセンス</span></div>
+<figure class="shot">
+  <div class="stage"><img src="img/panel.png" width="632" height="1006" decoding="async" alt="The caps REC panel from the menu bar: Start Recording, Record with caps lock on, Screen, System audio and Microphone, and Export audio separately on"></div>
+</figure>
+
+<div class="body">
+  <div class="about">
+    <h2>Caps lock is the button</h2>
+    <p>Turn caps lock on and it records; turn it off and the file is saved. The light stays on while it records. It reads only whether that light is on, never your keystrokes.</p>
+
+    <h2>One file, or stems</h2>
+    <p>Screen, system audio and microphone go into one MP4, with no virtual audio driver. One switch also writes system audio and microphone as separate WAV files, ready for your DAW.</p>
+  </div>
+
+  <aside class="box" id="buy">
+    <div class="k">One licence</div>
     <div class="price">$13</div>
-    <ul>
-      <li><span class="en">One-time</span><span class="ja">買い切り</span></li>
-      <li><span class="en">5 Macs</span><span class="ja">5台まで</span></li>
-      <li><span class="en">No subscription</span><span class="ja">サブスクなし</span></li>
-      <li><span class="en">Free updates</span><span class="ja">無料アップデート</span></li>
-    </ul>
-  </div>
-  <div class="side">
-    <p><span class="en">Every feature, free for 14 days. No account.<br>When the trial ends, you can't start a new recording until you enter a licence key.</span><span class="ja">14日間、すべての機能を試せます。アカウントは要りません。<br>トライアルが終了すると、ライセンスキーを入力するまで新しい録画は始められません。</span></p>
-    <div class="cta" style="margin-top:0">
-      <a class="btn solid big" href="https://tokyomeltdown.gumroad.com/l/capsrec" target="_blank" rel="noopener"><span class="en">Buy — $13</span><span class="ja">購入する — $13</span></a>
-      <a class="btn ghost big dl" href="https://github.com/tokyomeltdown/capsrec/releases/latest/download/capsREC.pkg"><span class="en">Download the trial</span><span class="ja">トライアルをダウンロード</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="spec">
-  <div>
-    <div class="k"><span class="en">Formats</span><span class="ja">形式</span></div>
-    <div class="v">MP4 · WAV</div>
-    <p><span class="en">H.264 video, HEVC above 4096 pixels. Stems are 48 kHz, 32-bit float.</span><span class="ja">映像はH.264（4096ピクセルを超える画面ではHEVC）。ステムは48 kHz・32-bit float。</span></p>
-  </div>
-  <div>
-    <div class="k"><span class="en">System</span><span class="ja">動作環境</span></div>
-    <div class="v">macOS 15+</div>
-    <p><span class="en">Apple silicon &amp; Intel. Signed and notarized.</span><span class="ja">Apple silicon・Intel。署名・公証済み。</span></p>
-  </div>
-  <div>
-    <div class="k"><span class="en">The key</span><span class="ja">キー</span></div>
-    <div class="v"><span class="en">Light only</span><span class="ja">ランプだけ</span></div>
-    <p><span class="en">It reads whether the caps lock light is on, not your keystrokes. No Input Monitoring permission.</span><span class="ja">読むのはcaps lockのランプが点いているかどうかだけで、キー入力は読みません。入力監視の許可も求めません。</span></p>
-  </div>
-  <div>
-    <div class="k"><span class="en">Privacy</span><span class="ja">プライバシー</span></div>
-    <div class="v"><span class="en">Offline</span><span class="ja">オフライン</span></div>
-    <p><span class="en">Recordings stay on your Mac. The only connection is licence activation.</span><span class="ja">録画はMacから出ません。通信はライセンス認証だけです。</span></p>
-  </div>
-</section>
+    <p class="terms"><span>One-time</span> · <span>5 Macs</span> · <span>No subscription</span> · <span>Free updates</span></p>
+    <a class="btn solid big" href="https://tokyomeltdown.gumroad.com/l/capsrec" target="_blank" rel="noopener">Buy — $13</a>
+    <p class="trial">Every feature, free for 14 days. No account.</p>
+    <a class="btn ghost big dl" href="https://github.com/tokyomeltdown/capsrec/releases/latest/download/capsREC.pkg">Download the trial</a>
+    <dl>
+      <div><dt>Version</dt><dd><span id="ver">1.2.1</span> · <a href="https://github.com/tokyomeltdown/capsrec/releases" target="_blank" rel="noopener">Release notes</a></dd></div>
+      <div><dt>Formats</dt><dd>MP4: H.264<br>(HEVC above 4096 px)<br>WAV stems: 48 kHz<br>32-bit float</dd></div>
+      <div><dt>System</dt><dd>macOS 15 or later<br>Apple silicon &amp; Intel<br>Signed &amp; notarized</dd></div>
+    </dl>
+    <p class="eula"><a href="eula/">Licence agreement</a></p>
+  </aside>
+</div>
 
 <div class="closer">
   <a class="lamp dl" href="https://github.com/tokyomeltdown/capsrec/releases/latest/download/capsREC.pkg" aria-label="Download the free trial"></a>
 </div>
 
-<p class="more"><a href="https://tokyomeltdown.github.io/" target="_blank" rel="noopener"><span class="en">See more tools →</span><span class="ja">ほかのツールを見る →</span></a></p>
+<p class="more"><a href="https://tokyomeltdown.github.io/" target="_blank" rel="noopener">See more tools →</a></p>
 
 </main>
 
 <footer>
  <div class="wrap">
   <div class="links">
-    <a href="eula/"><span class="en">Licence</span><span class="ja">使用許諾</span></a>
-    <a href="mailto:tokyomeltdown.ai@gmail.com?subject=caps%20REC%20support"><span class="en">Support</span><span class="ja">サポート</span></a>
+    <a href="eula/">Licence</a>
+    <a href="mailto:tokyomeltdown.ai@gmail.com?subject=caps%20REC%20support">Support</a>
     <a href="https://tokyomeltdown.gumroad.com/l/capsrec" target="_blank" rel="noopener">Gumroad</a>
     <a href="https://tokyomeltdown.github.io" target="_blank" rel="noopener">tokyomeltdown</a>
     <a href="https://x.com/tokyomeltdownJP" target="_blank" rel="noopener" aria-label="X (@tokyomeltdownJP)"><svg viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;fill:currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
   </div>
-  <p>© 2026 tokyomeltdown · <span class="en">Payments handled by Gumroad. Apple, Mac and macOS are trademarks of Apple Inc.</span><span class="ja">決済はGumroadが処理します。Apple、Mac、macOSはApple Inc.の商標です。</span></p>
+  <p>© 2026 tokyomeltdown · Payments handled by Gumroad. Apple, Mac and macOS are trademarks of Apple Inc.</p>
  </div>
 </footer>
 
 <script>
 (function(){
-  var T={en:{idle:'Idle',rec:'Recording'},ja:{idle:'待機中',rec:'録画中'}};
-  var lang='en';
-  var stext=document.getElementById('stext');
+  "use strict";
 
-  function setLang(l){
-    lang=l;
-    document.body.className='lang-'+l;
-    document.documentElement.lang=l;
-    document.getElementById('btn-en').classList.toggle('on',l==='en');
-    document.getElementById('btn-ja').classList.toggle('on',l==='ja');
-    document.getElementById('btn-en').setAttribute('aria-pressed',String(l==='en'));
-    document.getElementById('btn-ja').setAttribute('aria-pressed',String(l==='ja'));
-    stext.textContent=rec?T[l].rec:T[l].idle;
-    try{localStorage.setItem('capsrec-lang',l);}catch(e){}
-    if(lamp) lamp.setAttribute('aria-label',l==='ja'?'無料トライアルをダウンロード':'Download the free trial');
-    snapLamp();
-  }
-
-  // The body grid is 56px, centred across the page, with its rows at 56k-1 (background-position 50% -1px):
-  // a row's middle sits at 56k+27.5. The lamp is already centred across the page; move it down onto the
+  /* ------------------------------------------------ the lamp */
+  // The body grid is 48px, centred across the page, with its rows at 48k-1 (background-position 50% -1px):
+  // a row's middle sits at 48k+23.5. The lamp is already centred across the page; move it down onto the
   // nearest row middle so it sits in a square.
-  var lamp=document.querySelector('.lamp');
+  var lamp = document.querySelector('.lamp');
   function snapLamp(){
-    if(!lamp) return;
-    lamp.style.transform='';
-    var r=lamp.getBoundingClientRect(), cy=r.top+scrollY+r.height/2;
-    function near(v){return Math.round((v-27.5)/56)*56+27.5}
-    lamp.style.transform='translateY('+(near(cy)-cy)+'px)';
+    lamp.style.transform = '';
+    var r = lamp.getBoundingClientRect(), cy = r.top + scrollY + r.height / 2;
+    var row = Math.round((cy - 23.5) / 48) * 48 + 23.5;
+    lamp.style.transform = 'translateY(' + (row - cy) + 'px)';
   }
-  addEventListener('resize',snapLamp);
-  addEventListener('load',snapLamp);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(snapLamp);
-  document.getElementById('btn-en').onclick=function(){setLang('en')};
-  document.getElementById('btn-ja').onclick=function(){setLang('ja')};
+  addEventListener('resize', snapLamp);
+  addEventListener('load', snapLamp);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(snapLamp);
+  snapLamp();
 
-  // The demo. Caps lock on lights the LED at once; recording starts after
-  // START_DELAY, the wait the app has before it starts, and turning caps lock
-  // off inside that wait cancels it. Off while recording stops and resets.
-  var START_DELAY=1000;
-  var screen=document.getElementById('screen'), key=document.getElementById('key'), timer=document.getElementById('timer');
-  var capsOn=false, rec=false, pending=0, t0=0, tick=0, seen=true;
-
-  function pad(n){return (n<10?'0':'')+n}
-  function render(){
-    var s=rec?Math.floor((Date.now()-t0)/1000):0;
-    timer.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
-  }
-  // The clock only ticks while recording and on screen; elapsed time comes
-  // from the start time, so it is right again the moment it is back in view.
-  function loop(){
-    var want=rec&&seen&&!document.hidden;
-    if(want&&!tick) tick=setInterval(render,250);
-    else if(!want&&tick){clearInterval(tick);tick=0}
-    render();
-  }
-  function setRec(v){
-    rec=v; if(v) t0=Date.now();
-    screen.classList.toggle('rec',v);
-    stext.textContent=v?T[lang].rec:T[lang].idle;
-    loop();
-  }
-  function setCaps(on){
-    if(on===capsOn) return;
-    capsOn=on;
-    key.classList.toggle('on',on);
-    key.setAttribute('aria-pressed',String(on));
-    if(on){pending=setTimeout(function(){pending=0;setRec(true)},START_DELAY)}
-    else{clearTimeout(pending);pending=0;if(rec)setRec(false)}
-  }
-  key.addEventListener('click',function(){setCaps(!capsOn)});
-  // The real caps lock key. macOS browsers report turning it on as keydown and
-  // turning it off as keyup, so both are read, and the state is taken from the
-  // event rather than flipped.
-  function fromKeyboard(e){
-    if(e.key==='CapsLock'&&e.getModifierState) setCaps(e.getModifierState('CapsLock'));
-  }
-  document.addEventListener('keydown',fromKeyboard);
-  document.addEventListener('keyup',fromKeyboard);
-  document.addEventListener('visibilitychange',loop);
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){seen=es[0].isIntersecting;loop()}).observe(screen);
-
-  var saved=null;
-  try{saved=localStorage.getItem('capsrec-lang');}catch(e){}
-  setLang(saved||((navigator.language||'').indexOf('ja')===0?'ja':'en'));
-  render();
-
+  /* ------------------------------------------------ the trial download */
   // The browser's own confirmation before the package downloads. The version and size are written here by hand:
-  // change them with each release (Finder's size, in decimal units).
-  var DL={version:'1.2.1',size:'1.0 MB'};
+  // change them with each release (Finder's size, in decimal units). The version also fills the purchase box.
+  var DL = { version: '1.2.1', size: '1.0 MB' };
+  document.getElementById('ver').textContent = DL.version;
   document.querySelectorAll('a.dl').forEach(function(a){
-    a.addEventListener('click',function(e){
-      var ja=document.body.classList.contains('lang-ja');
-      var msg=ja
-        ?'capsREC.pkg（caps REC '+DL.version+'・約 '+DL.size+'）をダウンロードしますか？'
-        :'Download capsREC.pkg (caps REC '+DL.version+', about '+DL.size+')?';
-      if(!window.confirm(msg)) e.preventDefault();
+    a.addEventListener('click', function(e){
+      var msg = 'Download capsREC.pkg (caps REC ' + DL.version + ', about ' + DL.size + ')?';
+      if (!window.confirm(msg)) e.preventDefault();
     });
   });
 })();

@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 /* ---------------- top bar ---------------- */
 .top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 .top .inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:-.01em}.brand i{flex:none;position:relative;width:15px;height:15px;border-radius:50%;border:1.75px solid transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(177deg,#A9EEC6,#6DD498 55%,#3FB471) border-box;box-shadow:0 0 7px 0 rgba(77,195,126,.30)}.brand i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#F0FFF5}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:600;font-size:14px;padding:10px 20px;white-space:nowrap;transition:background .2s}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn.solid:hover{background:#d2d2d7}
@@ -118,7 +118,7 @@ footer a:hover{color:var(--ink)}
 <body>
 
 <header class="top"><div class="inner">
-  <a class="brand" href="./">caps REC</a>
+  <a class="brand" href="./"><i aria-hidden="true"></i><span>caps REC</span></a>
   <a class="btn solid" href="https://tokyomeltdown.gumroad.com/l/capsrec" target="_blank" rel="noopener">Buy $13</a>
 </div></header>
 
